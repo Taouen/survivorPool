@@ -44,10 +44,7 @@ export default async function handler(req, res) {
   });
 
   try {
-    const result = await executeBatchRequests([
-      ...playerRequests,
-      ...survivorRequests,
-    ]);
+    const result = await Promise.all([...playerRequests, ...survivorRequests]);
     sendSuccessResponse(
       res,
       'Scores successfully reset for all players',
