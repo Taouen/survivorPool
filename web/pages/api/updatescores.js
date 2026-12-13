@@ -46,8 +46,8 @@ export default async function handler(req, res) {
 
   try {
     const result = await executeBatchRequests([
-      playerRequests,
-      survivorRequests,
+      ...playerRequests,
+      ...survivorRequests,
     ]);
     sendSuccessResponse(res, 'Updates completed successfully', result);
   } catch (err) {
