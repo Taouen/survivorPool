@@ -33,26 +33,28 @@ const ScoreUpdater = ({
       scores[score] = scores[score] === '' ? 0 : scores[score];
     }
 
-    const updatedSurvivors = survivors.map((survivor) => {
-      const updatedSurvivor = { ...survivor };
+    const updatedSurvivors = survivors
+      .filter((survivor) => !survivor.eliminated)
+      .map((survivor) => {
+        const updatedSurvivor = { ...survivor };
 
-      if (!updatedSurvivor.episodeScores) {
-        updatedSurvivor.episodeScores = [];
-      }
+        if (!updatedSurvivor.episodeScores) {
+          updatedSurvivor.episodeScores = [];
+        }
 
-      if (!updatedSurvivor.totalScore) {
-        updatedSurvivor.totalScore = 0;
-      }
+        if (!updatedSurvivor.totalScore) {
+          updatedSurvivor.totalScore = 0;
+        }
 
-      updatedSurvivor.episodeScores.push(scores[updatedSurvivor.name]);
-      updatedSurvivor.totalScore += scores[updatedSurvivor.name];
-      updatedSurvivor.eliminated = values.eliminated.includes(
-        updatedSurvivor.name,
-      );
-      updatedSurvivor.winner = values.winner.includes(updatedSurvivor.name);
+        updatedSurvivor.episodeScores.push(scores[updatedSurvivor.name]);
+        updatedSurvivor.totalScore += scores[updatedSurvivor.name];
+        updatedSurvivor.eliminated = values.eliminated.includes(
+          updatedSurvivor.name,
+        );
+        updatedSurvivor.winner = values.winner.includes(updatedSurvivor.name);
 
-      return updatedSurvivor;
-    });
+        return updatedSurvivor;
+      });
 
     const updatedPlayers = players.map((player) => {
       const updatedPlayer = { ...player };
