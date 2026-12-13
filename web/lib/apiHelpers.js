@@ -17,8 +17,12 @@ export function createBatchRequests(items, updateFn) {
  * @param {Array} requests - Array of promises to execute
  * @returns {Promise} Promise that resolves when all requests complete
  */
-export async function executeBatchRequests(requests) {
-  return Promise.all(requests);
+export async function executeBatchRequests(batches) {
+  const results = [];
+  for (const batch of batches) {
+    results.push(await Promise.all(batch));
+  }
+  return results;
 }
 
 /**

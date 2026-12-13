@@ -1,5 +1,10 @@
 import Client from '../../components/Client';
-import { createBatchRequests, executeBatchRequests, sendSuccessResponse, sendErrorResponse } from '../../lib/apiHelpers';
+import {
+  createBatchRequests,
+  executeBatchRequests,
+  sendSuccessResponse,
+  sendErrorResponse,
+} from '../../lib/apiHelpers';
 
 export default async function handler(req, res) {
   const { players, survivors } = req.body;
@@ -12,7 +17,9 @@ export default async function handler(req, res) {
       .commit()
       .then((player) => console.log(`Updated player ${player.username}`))
       .catch((err) => {
-        console.log(`An error occurred while updating player ${player.username}: ${err}`);
+        console.log(
+          `An error occurred while updating player ${player.username}: ${err}`,
+        );
         throw err;
       });
   });
@@ -30,15 +37,23 @@ export default async function handler(req, res) {
       .commit()
       .then((survivor) => console.log(`Updated survivor ${survivor.name}`))
       .catch((err) => {
-        console.log(`An error occurred while updating survivor ${survivor.name}: ${err}`);
+        console.log(
+          `An error occurred while updating survivor ${survivor.name}: ${err}`,
+        );
         throw err;
       });
   });
 
   try {
-    const result = await executeBatchRequests([...playerRequests, ...survivorRequests]);
+    const result = await executeBatchRequests([
+      playerRequests,
+      survivorRequests,
+    ]);
     sendSuccessResponse(res, 'Updates completed successfully', result);
   } catch (err) {
-    sendErrorResponse(res, `An error occurred in one or more update requests: ${err}`);
+    sendErrorResponse(
+      res,
+      `An error occurred in one or more update requests: ${err}`,
+    );
   }
 }
