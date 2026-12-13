@@ -1,5 +1,10 @@
 import Client from '../../components/Client';
-import { createBatchRequests, executeBatchRequests, sendSuccessResponse, sendErrorResponse } from '../../lib/apiHelpers';
+import {
+  createBatchRequests,
+  executeBatchRequests,
+  sendSuccessResponse,
+  sendErrorResponse,
+} from '../../lib/apiHelpers';
 
 export default async function handler(req, res) {
   const { players, survivors } = req.body;
@@ -24,9 +29,13 @@ export default async function handler(req, res) {
       ])
       .dec({ totalScore: scoreToDelete })
       .commit()
-      .then(() => console.log(`Successfully deleted latest score for ${username}`))
+      .then(() =>
+        console.log(`Successfully deleted latest score for ${username}`),
+      )
       .catch((err) => {
-        console.log(`An error occurred while deleting latest score for ${username}: ${err}`);
+        console.log(
+          `An error occurred while deleting latest score for ${username}: ${err}`,
+        );
         throw err;
       });
   });
@@ -40,18 +49,28 @@ export default async function handler(req, res) {
       .unset([`episodeScores[${episodeScores.length - 1}]`])
       .dec({ totalScore: scoreToDelete })
       .commit()
-      .then(() => console.log(`Successfully deleted latest score for ${survivor.name}`))
+      .then(() =>
+        console.log(`Successfully deleted latest score for ${survivor.name}`),
+      )
       .catch((err) => {
-        console.log(`An error occurred while deleting latest score for ${survivor.name}: ${err}`);
+        console.log(
+          `An error occurred while deleting latest score for ${survivor.name}: ${err}`,
+        );
         throw err;
       });
   });
 
   try {
-    const result = await executeBatchRequests([...playerRequests, ...survivorRequests]);
+    const result = await executeBatchRequests([
+      playerRequests,
+      survivorRequests,
+    ]);
     sendSuccessResponse(res, 'Updates completed successfully', result);
   } catch (err) {
-    sendErrorResponse(res, `An error occurred in one or more update requests: ${err}`);
+    sendErrorResponse(
+      res,
+      `An error occurred in one or more update requests: ${err}`,
+    );
     console.error(err);
   }
 }
