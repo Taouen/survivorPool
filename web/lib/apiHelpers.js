@@ -19,10 +19,18 @@ export function createBatchRequests(items, updateFn) {
  */
 export async function executeBatchRequests(batches) {
   const results = [];
+
   for (const batch of batches) {
-    results.push(await Promise.all(batch));
-    await new Promise((resolve) => setTimeout(resolve, 1000)); // Optional delay between batches
+    const batchResults = [];
+
+    for (const request of batch) {
+      batchResults.push(await request());
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+
+    results.push(batchResults);
   }
+
   return results;
 }
 
