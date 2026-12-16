@@ -9,7 +9,7 @@
  * @returns {Array} Array of promises from Sanity Client commits
  */
 export function createBatchRequests(items, updateFn) {
-  return items.map(updateFn);
+  return items.map((item) => () => updateFn(item));
 }
 
 /**
