@@ -9,7 +9,7 @@
  * @returns {Array} Array of promises from Sanity Client commits
  */
 export function createBatchRequests(items, updateFn) {
-  return items.map(setTimeout(() => updateFn(item), 50));
+  return items.map(updateFn);
 }
 
 /**
@@ -21,6 +21,7 @@ export async function executeBatchRequests(batches) {
   const results = [];
   for (const batch of batches) {
     results.push(await Promise.all(batch));
+    await new Promise((resolve) => setTimeout(resolve, 1000)); // Optional delay between batches
   }
   return results;
 }
