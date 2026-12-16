@@ -9,7 +9,7 @@
  * @returns {Array} Array of promises from Sanity Client commits
  */
 export function createBatchRequests(items, updateFn) {
-  return items.map((item) => () => updateFn(item));
+  return items.map(updateFn);
 }
 
 /**
@@ -17,21 +17,8 @@ export function createBatchRequests(items, updateFn) {
  * @param {Array} requests - Array of promises to execute
  * @returns {Promise} Promise that resolves when all requests complete
  */
-export async function executeBatchRequests(batches) {
-  const results = [];
-
-  for (const batch of batches) {
-    const batchResults = [];
-
-    for (const request of batch) {
-      batchResults.push(await request());
-      await new Promise((resolve) => setTimeout(resolve, 50));
-    }
-
-    results.push(batchResults);
-  }
-
-  return results;
+export async function executeBatchRequests(requests) {
+  return Promise.all(requests);
 }
 
 /**

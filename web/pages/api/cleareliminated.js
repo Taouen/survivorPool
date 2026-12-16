@@ -1,34 +1,23 @@
 import Client from '../../components/Client';
-import {
-  createBatchRequests,
-  executeBatchRequests,
-  sendSuccessResponse,
-  sendErrorResponse,
-} from '../../lib/apiHelpers';
+import { sendSuccessResponse, sendErrorResponse } from '../../lib/apiHelpers';
 
 export default async function handler(req, res) {
   const { survivors } = req.body;
 
-  const survivorRequests = createBatchRequests(survivors, (survivor) => {
-    const { _id, name } = survivor;
+  const transaction = Client.transaction();
 
-    return Client.patch(_id)
-      .set({ eliminated: false })
-      .commit()
-      .then(() => console.log(`Reset eliminated for ${name}`))
-      .catch((err) => {
-        console.error(err);
-        throw err;
-      });
+  survivors.forEach(({ _id }) => {
+    transaction.patch(_id, (patch) => patch.set({ eliminated: false }));
   });
 
   try {
-    const result = await executeBatchRequests(survivorRequests);
+    const result = await transaction.commit();
     sendSuccessResponse(
       res,
       'Successfully reset eliminated status for all survivors',
       result,
     );
+    console.log(`Reset eliminated status for ${survivors.length} survivors`);
   } catch (err) {
     sendErrorResponse(
       res,
